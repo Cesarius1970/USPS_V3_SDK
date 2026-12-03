@@ -26,3 +26,15 @@ Execute Phase 0: scaffold `usps_v3_sdk`, configure `pubspec.yaml`, `.pubignore`,
 - Configured `pubspec.yaml` (`http`, `meta`, `lints`, `test`, `sdk: ^3.6.0`, pub.dev metadata), strict `analysis_options.yaml` (`strict-casts`, `strict-inference`, `strict-raw-types`, `public_member_api_docs`), `.pubignore` (excluding `docs/history/`), and `BSD-3-Clause` `LICENSE`.
 - Created `docs/history/HISTORY.md`, `docs/TECHNICAL_MANUAL.md`, and GitHub Actions CI workflow (`.github/workflows/ci.yml`).
 - Passed all verification gates (`dart format`, `dart analyze --fatal-infos`, `dart test`, `dart doc`).
+
+## 3. Phase 1: Core Client, Auth & Error Foundation
+
+**Request:**
+Execute Phase 1 on branch `feat/core-client-auth`: implement environment config, injectable `http.Client` transport, `RetryPolicy`, concurrency-safe OAuth2 token provider, `sealed class UspsException` hierarchy, `UspsClient`, and unit tests with `MockClient`.
+
+**Summary:**
+- Verified official USPS v3 base URIs (`https://apis.usps.com`, `https://apis-tem.usps.com`), `POST /oauth2/v3/token` (`client_credentials`), and USPS v3 `ErrorMessage` envelope schema.
+- Implemented `UspsEnvironment`, `UspsClientConfig` (with redacted `toString()`), and `RetryPolicy` (idempotent-only retries, exponential backoff + jitter, `Retry-After`).
+- Implemented `sealed class UspsException` (`UspsApiException`, `UspsRateLimitException`, `UspsAuthException`, `UspsTransportException`, `UspsValidationException`) and `parseUspsErrorResponse`.
+- Implemented `OAuthToken`, concurrency-safe `OAuthTokenProvider` (in-flight refresh deduplication), `UspsHttpTransport` (401 refresh-once + idempotent retry), and `UspsClient` (`close()` lifecycle).
+- Added unit tests in `test/core/` using `MockClient` and passed all verification gates.
