@@ -115,6 +115,29 @@ export 'src/scan_forms/scan_forms_models.dart'
         ScanFormImageType,
         ScanFormResponse,
         ScanFormShipment;
+export 'src/service_standards/service_standards_client.dart'
+    show ServiceStandardsClient;
+export 'src/service_standards/service_standards_models.dart'
+    show
+        AcceptanceLocation,
+        InternationalServiceStandardRequest,
+        InternationalServiceStandardResponse,
+        ServiceStandardDelivery,
+        ServiceStandardResult,
+        ServiceStandardsRequest;
+export 'src/shipping_options/shipping_options_client.dart'
+    show ShippingOptionsClient;
+export 'src/shipping_options/shipping_options_models.dart'
+    show
+        DeliveryCommitment,
+        ShippingMailOption,
+        ShippingOptionsRequest,
+        ShippingOptionsResponse,
+        ShippingPackageDescription,
+        ShippingPaymentAccount,
+        ShippingPricingOption,
+        ShippingPricingResult,
+        ShippingRateOption;
 export 'src/tracking/tracking_client.dart' show TrackingClient;
 export 'src/tracking/tracking_models.dart'
     show

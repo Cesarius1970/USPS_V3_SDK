@@ -84,3 +84,13 @@ Execute Phase 5 on branch `docs/audit`: add runnable `example/example.dart`, ver
 - Updated `.pubignore` to exclude `doc/api/` alongside `docs/history/`, reducing dry-run archive size to 48 KB with `docs/history/` excluded.
 - Audited implemented SDK against the official `USPS/api-examples` Postman catalog (31/74 operations covered; 100% coverage on Addresses, Locations, Domestic/International Prices, Tracking, Carrier Pickup, SCAN Forms, and Payments).
 - Recorded missing endpoints, ergonomics/type improvements, and a 5-phase extension plan in `docs/TECHNICAL_MANUAL.md`.
+
+## 8. Phase 6: Service Standards & Shipping Options
+
+**Request:**
+Execute Phase 6 only on branch `feat/service-standards-shipping-options`: implement Service Standards (Domestic & International) and Shipping Options.
+
+**Summary:**
+- Verified endpoints and schemas against `USPS/api-examples` (`GET /service-standards/v3/estimates`, `GET /service-standards/v3/standards`, `GET /international-service-standard/v3/international-service-standard`, `POST /shipments/v3/options/search`).
+- Implemented `ServiceStandardsClient` and `ShippingOptionsClient` with immutable models and client-side validation.
+- Wired `serviceStandards` and `shippingOptions` onto `UspsClient`, added tests in `test/shipping/service_standards_and_options_test.dart`, and passed all verification gates.
