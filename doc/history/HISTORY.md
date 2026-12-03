@@ -103,3 +103,14 @@ Assign the project to `https://github.com/Cesarius1970/USPS_V3_SDK.git`.
 **Summary:**
 - Updated `pubspec.yaml` (`repository`, `homepage`, `issue_tracker`) to `https://github.com/Cesarius1970/USPS_V3_SDK`.
 - Configured Git `origin` remote to `https://github.com/Cesarius1970/USPS_V3_SDK.git`.
+
+## 10. GitHub & pub.dev Standards Refactor
+
+**Request:**
+Refactor files to comply with GitHub and `pub.dev` standards.
+
+**Summary:**
+- Renamed `docs/` to `doc/` (`doc/TECHNICAL_MANUAL.md`, `doc/history/HISTORY.md`) and updated `.pubignore` (`doc/history/`, `doc/api/`) to satisfy `pub.dev` singular `doc/` layout convention with zero warnings.
+- Upgraded `README.md` with CI/license badges, feature summary, installation, and quick-start guide.
+- Upgraded `CHANGELOG.md` to Keep a Changelog `0.1.0` format.
+- Verified `dart format`, `dart analyze --fatal-infos`, `dart test`, `dart doc`, and `dart pub publish --dry-run` (0 warnings).
