@@ -62,3 +62,14 @@ Execute Phase 3 on branch `feat/tracking-pickup-scan`: implement Tracking, Carri
 - Implemented `PickupClient` (`/pickup/v3/carrier-pickup/eligibility`, create, get, update, cancel).
 - Implemented `ScanFormsClient` (`/scan-forms/v3/scan-form`) and `multipart_parser.dart` to decode multipart JSON + binary/base64 PDF/TIFF `Uint8List` payloads.
 - Wired sub-clients onto `UspsClient`, added tests in `test/operational/tracking_pickup_scan_test.dart`, and passed all verification gates.
+
+## 6. Phase 4: Transactional Labels & Binary Payloads
+
+**Request:**
+Execute Phase 4 on branch `feat/labels-payments`: implement Payments/Account Tokens, Domestic Labels, International Labels, and Label Cancellation/Reprint/Edit with `Uint8List` binary payload support and unit tests.
+
+**Summary:**
+- Verified Payments, Domestic Labels, and International Labels v3 endpoints and `X-Payment-Authorization-Token` header semantics against `USPS/api-examples`.
+- Implemented `PaymentsClient` (`/payments/v3/payment-authorization`, `/payments/v3/payment-account/{accountNumber}`) with secret redaction in `PaymentAuthorizationToken.toString()`.
+- Implemented `DomesticLabelsClient` (`createLabel`, `editLabel` via JSON Patch, `reprintLabel`, `cancelLabel`) and `InternationalLabelsClient` (`createLabel`, `reprintLabel`, `cancelLabel`) sharing `LabelResponse.fromHttpResponse` for multipart/base64/JSON `Uint8List` label & receipt extraction.
+- Wired `payments`, `labels`, and `internationalLabels` onto `UspsClient`, added tests in `test/labels/labels_and_payments_test.dart`, and passed all verification gates.

@@ -17,7 +17,7 @@ flowchart LR
 
 ### Module Layout
 - `lib/usps_v3_sdk.dart`: Public entrypoint exporting all public types and clients.
-- `lib/src/usps_client.dart`: `UspsClient` entry point managing configuration, auth, HTTP lifecycle, and resource sub-clients (`addresses`, `locations`, `prices`, `internationalPrices`, `tracking`, `pickup`, `scanForms`).
+- `lib/src/usps_client.dart`: `UspsClient` entry point managing configuration, auth, HTTP lifecycle, and resource sub-clients (`addresses`, `locations`, `prices`, `internationalPrices`, `tracking`, `pickup`, `scanForms`, `payments`, `labels`, `internationalLabels`).
 - `lib/src/core/`:
   - `usps_environment.dart`: `UspsEnvironment` (`production`, `sandbox`, `custom`).
   - `usps_client_config.dart`: `UspsClientConfig` with redacted `toString()`.
@@ -32,6 +32,8 @@ flowchart LR
 - `lib/src/tracking/`: `TrackingClient` (`/tracking/v3/tracking/{trackingNumber}`, notifications, proof of delivery) with UTC timestamp normalization and `TrackingStatusCategory` fallback.
 - `lib/src/pickup/`: `PickupClient` (`/pickup/v3/carrier-pickup/...`: eligibility, create, get, update, cancel).
 - `lib/src/scan_forms/`: `ScanFormsClient` (`/scan-forms/v3/scan-form`) with `multipart/*` JSON + binary `Uint8List` PDF/TIFF extraction.
+- `lib/src/payments/`: `PaymentsClient` (`/payments/v3/payment-authorization`, `/payments/v3/payment-account/{accountNumber}`) with redacted `PaymentAuthorizationToken.toString()`.
+- `lib/src/labels/`: `DomesticLabelsClient` (`/labels/v3/label`, edit, reprint, cancel) and `InternationalLabelsClient` (`/international-labels/v3/international-label`, reprint, cancel) with `LabelResponse.fromHttpResponse` handling multipart/base64/JSON label & receipt payloads (`Uint8List`).
 
 ## 3. Authentication Flow
 

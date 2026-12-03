@@ -7,7 +7,10 @@ import 'addresses/addresses_client.dart';
 import 'core/oauth_token_provider.dart';
 import 'core/usps_client_config.dart';
 import 'core/usps_http_transport.dart';
+import 'labels/domestic_labels_client.dart';
+import 'labels/international_labels_client.dart';
 import 'locations/locations_client.dart';
+import 'payments/payments_client.dart';
 import 'pickup/pickup_client.dart';
 import 'prices/international_prices_client.dart';
 import 'prices/prices_client.dart';
@@ -47,6 +50,16 @@ final class UspsClient {
 
   /// USPS SCAN Form v3 sub-client (`/scan-forms/v3`).
   late final ScanFormsClient scanForms = ScanFormsClient(_transport);
+
+  /// USPS Payments v3 sub-client (`/payments/v3`).
+  late final PaymentsClient payments = PaymentsClient(_transport);
+
+  /// USPS Domestic Labels v3 sub-client (`/labels/v3`).
+  late final DomesticLabelsClient labels = DomesticLabelsClient(_transport);
+
+  /// USPS International Labels v3 sub-client (`/international-labels/v3`).
+  late final InternationalLabelsClient internationalLabels =
+      InternationalLabelsClient(_transport);
 
   /// Creates a [UspsClient] with the given [config].
   ///

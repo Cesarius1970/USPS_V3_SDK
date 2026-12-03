@@ -26,6 +26,24 @@ export 'src/core/usps_exception.dart'
         UspsRateLimitException,
         UspsTransportException,
         UspsValidationException;
+export 'src/labels/domestic_labels_client.dart' show DomesticLabelsClient;
+export 'src/labels/international_labels_client.dart'
+    show InternationalLabelsClient;
+export 'src/labels/label_models.dart'
+    show
+        CancelLabelResponse,
+        CustomsContentItem,
+        CustomsForm,
+        DomesticLabelRequest,
+        InternationalLabelRequest,
+        JsonPatchOperation,
+        LabelAddress,
+        LabelImageInfo,
+        LabelImageType,
+        LabelReprintRequest,
+        LabelResponse,
+        LabelType,
+        PackageDescription;
 export 'src/locations/locations_client.dart' show LocationsClient;
 export 'src/locations/locations_models.dart'
     show
@@ -40,6 +58,15 @@ export 'src/locations/locations_models.dart'
         ParcelLockerLocationsRequest,
         PostOfficeLocation,
         PostOfficeLocationsRequest;
+export 'src/payments/payments_client.dart' show PaymentsClient;
+export 'src/payments/payments_models.dart'
+    show
+        PaymentAccountInquiryRequest,
+        PaymentAccountInquiryResponse,
+        PaymentAuthorizationRequest,
+        PaymentAuthorizationToken,
+        PaymentRole,
+        PaymentRoleName;
 export 'src/pickup/pickup_client.dart' show PickupClient;
 export 'src/pickup/pickup_models.dart'
     show
