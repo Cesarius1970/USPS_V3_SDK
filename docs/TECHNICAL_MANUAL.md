@@ -4,29 +4,59 @@
 
 `usps_v3_sdk` is a pure Dart client SDK for the USPS v3 REST API ecosystem, compatible with CLI, server, and Flutter applications.
 
-## 2. Architecture (Planned)
+## 2. Architecture
 
 ```mermaid
 flowchart LR
   App["Caller / App"] --> Client["UspsClient"]
-  Client --> Auth["OAuth2 TokenProvider"]
-  Client --> Transport["HTTP Transport + RetryPolicy"]
-  Client --> Modules["Resource Clients\n(addresses, locations, prices,\ntracking, pickup, scanForms,\nlabels, payments)"]
-  Transport --> Http["package:http Client"]
+  Client --> Auth["OAuthTokenProvider"]
+  Client --> Transport["UspsHttpTransport + RetryPolicy"]
+  Auth --> Http["package:http Client"]
+  Transport --> Http
 ```
 
 ### Module Layout
 - `lib/usps_v3_sdk.dart`: Public entrypoint exporting all public types and clients.
-- `lib/src/`: Internal implementation modules (config, auth, transport, exceptions, models, resource clients).
+- `lib/src/usps_client.dart`: `UspsClient` entry point managing configuration, auth, and HTTP lifecycle.
+- `lib/src/core/`:
+  - `usps_environment.dart`: `UspsEnvironment` (`production`, `sandbox`, `custom`).
+  - `usps_client_config.dart`: `UspsClientConfig` with redacted `toString()`.
+  - `retry_policy.dart`: `RetryPolicy` (idempotency rules, exponential backoff + jitter, `Retry-After`).
+  - `usps_exception.dart` & `error_parser.dart`: `sealed class UspsException` hierarchy and USPS error envelope parser.
+  - `oauth_token.dart` & `oauth_token_provider.dart`: `OAuthToken` and concurrency-safe `OAuthTokenProvider`.
+  - `usps_http_transport.dart`: `UspsHttpTransport` (`sendJson`, `sendRaw`, 401 refresh-and-retry, idempotent retries).
 
-## 3. Authentication Flow (Phase 1)
-OAuth 2.0 `client_credentials` with in-memory token caching, expiration buffer, and concurrency-safe deduplicated refresh.
+## 3. Authentication Flow
 
-## 4. Error Hierarchy (Phase 1)
-`sealed class UspsException implements Exception` covering API errors (HTTP status + USPS error details), authentication errors, rate-limit metadata, and transport failures.
+- Uses OAuth 2.0 `client_credentials` against `POST /oauth2/v3/token` with JSON body (`client_id`, `client_secret`, `grant_type`).
+- `OAuthTokenProvider` caches the active `OAuthToken` in memory and proactively refreshes when within `tokenRefreshBuffer` (default 5 minutes).
+- Concurrent callers share a single `_inFlightRefresh` `Future<OAuthToken>` so only one token request is dispatched.
+- On `401 Unauthorized` from a resource endpoint, `UspsHttpTransport` invalidates the cached token, forces a refresh once, and retries the request once.
+- `OAuthToken.toString()` and `UspsClientConfig.toString()` redact secrets and bearer tokens.
 
-## 5. Retry & Rate-Limit Mechanics (Phase 1)
-Configurable `RetryPolicy` with exponential backoff and jitter for `429 Too Many Requests` (`Retry-After`) and transient `5xx` responses on idempotent operations.
+## 4. Error Hierarchy
+
+```mermaid
+classDiagram
+  UspsException <|-- UspsApiException
+  UspsException <|-- UspsAuthException
+  UspsException <|-- UspsTransportException
+  UspsException <|-- UspsValidationException
+  UspsApiException <|-- UspsRateLimitException
+```
+
+- `UspsApiException`: Structured USPS resource error (`apiVersion`, `errorCode`, `List<UspsErrorDetail> errors`, `rawBody`).
+- `UspsRateLimitException`: `429 Too Many Requests` with parsed `Duration? retryAfter`.
+- `UspsAuthException`: OAuth2 `invalid_client` / `401` / auth payload errors.
+- `UspsTransportException`: Timeouts (`isTimeout`) and `http.ClientException` or JSON decode failures.
+- `UspsValidationException`: Client-side request validation failures prior to HTTP dispatch.
+
+## 5. Retry & Rate-Limit Mechanics
+
+- Only idempotent HTTP methods (`GET`, `HEAD`, `PUT`, `DELETE`, `OPTIONS`) are retried automatically.
+- Non-idempotent `POST` requests are never retried by `RetryPolicy` (except the single `401` token-refresh retry).
+- Retryable status codes: `429`, `500`, `502`, `503`, `504`, plus `TimeoutException` and `http.ClientException`.
+- `429` responses honor numeric or HTTP-date `Retry-After` headers when `respectRetryAfter` is enabled, capped by `RetryPolicy.maxDelay`.
 
 ## 6. Verification Gates
 

@@ -1,0 +1,65 @@
+import 'dart:math' as math;
+
+import 'package:http/http.dart' as http;
+import 'package:meta/meta.dart';
+
+import 'core/oauth_token_provider.dart';
+import 'core/usps_client_config.dart';
+import 'core/usps_http_transport.dart';
+
+/// Main entry point for interacting with the USPS v3 REST APIs.
+///
+/// Manages OAuth 2.0 authentication, HTTP transport lifecycle, and resource
+/// sub-clients. Call [close] when the client is no longer needed to release
+/// internally created HTTP resources.
+final class UspsClient {
+  /// Immutable configuration used by this client.
+  final UspsClientConfig config;
+
+  final OAuthTokenProvider _tokenProvider;
+  final UspsHttpTransport _transport;
+
+  /// Creates a [UspsClient] with the given [config].
+  ///
+  /// An optional [httpClient] may be supplied for custom connection pooling or
+  /// testing (e.g. `MockClient`). When [httpClient] is provided, the caller
+  /// retains ownership and [close] will not close it.
+  factory UspsClient(
+    UspsClientConfig config, {
+    http.Client? httpClient,
+    @visibleForTesting DateTime Function()? clock,
+    @visibleForTesting Future<void> Function(Duration)? delay,
+    @visibleForTesting math.Random? random,
+  }) {
+    final resolvedClient = httpClient ?? http.Client();
+    final ownsHttpClient = httpClient == null;
+    final tokenProvider = OAuthTokenProvider(
+      config: config,
+      httpClient: resolvedClient,
+      clock: clock,
+    );
+    final transport = UspsHttpTransport(
+      config: config,
+      httpClient: resolvedClient,
+      ownsHttpClient: ownsHttpClient,
+      tokenProvider: tokenProvider,
+      delay: delay,
+      random: random,
+      clock: clock,
+    );
+    return UspsClient._(config, tokenProvider, transport);
+  }
+
+  UspsClient._(this.config, this._tokenProvider, this._transport);
+
+  /// Exposes the internal HTTP transport for resource sub-clients.
+  @internal
+  UspsHttpTransport get transport => _transport;
+
+  /// Exposes the OAuth2 token provider for testing and diagnostics.
+  @visibleForTesting
+  OAuthTokenProvider get tokenProvider => _tokenProvider;
+
+  /// Closes underlying HTTP resources owned by this client.
+  void close() => _transport.close();
+}
