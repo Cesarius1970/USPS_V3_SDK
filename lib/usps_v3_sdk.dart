@@ -40,6 +40,19 @@ export 'src/locations/locations_models.dart'
         ParcelLockerLocationsRequest,
         PostOfficeLocation,
         PostOfficeLocationsRequest;
+export 'src/pickup/pickup_client.dart' show PickupClient;
+export 'src/pickup/pickup_models.dart'
+    show
+        CarrierPickupResponse,
+        CreatePickupRequest,
+        PickupAddress,
+        PickupContact,
+        PickupEligibilityRequest,
+        PickupEligibilityResponse,
+        PickupLocationType,
+        PickupPackage,
+        PickupPackageType,
+        UpdatePickupRequest;
 export 'src/prices/international_prices_client.dart'
     show InternationalPricesClient;
 export 'src/prices/prices_client.dart' show PricesClient;
@@ -67,4 +80,23 @@ export 'src/prices/prices_models.dart'
         RateFee,
         RateOption,
         RatesSearchResponse;
+export 'src/scan_forms/scan_forms_client.dart' show ScanFormsClient;
+export 'src/scan_forms/scan_forms_models.dart'
+    show
+        CreateScanFormRequest,
+        ScanFormFromAddress,
+        ScanFormImageType,
+        ScanFormResponse,
+        ScanFormShipment;
+export 'src/tracking/tracking_client.dart' show TrackingClient;
+export 'src/tracking/tracking_models.dart'
+    show
+        ProofOfDeliveryRequest,
+        TrackingActionResponse,
+        TrackingEvent,
+        TrackingExpand,
+        TrackingNotificationContact,
+        TrackingNotificationRequest,
+        TrackingStatusCategory,
+        TrackingStatusResponse;
 export 'src/usps_client.dart' show UspsClient;

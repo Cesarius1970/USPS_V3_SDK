@@ -50,3 +50,15 @@ Execute Phase 2 on branch `feat/lookup-apis`: implement Addresses, Locations, an
 - Implemented `LocationsClient` (`/locations/v3/post-office-locations`, `/locations/v3/dropoff-locations`, `/locations/v3/parcel-locker-locations`).
 - Implemented `PricesClient` (`/prices/v3/*`) and `InternationalPricesClient` (`/international-prices/v3/*`) covering base rates, base rates list, total rates, extra service rates, and letter rates with enhanced enums and unknown-value fallbacks.
 - Wired sub-clients onto `UspsClient`, added mocked unit tests in `test/addresses/`, `test/locations/`, and `test/prices/`, and passed all verification gates.
+
+## 5. Phase 3: Tracking & Operational APIs
+
+**Request:**
+Execute Phase 3 on branch `feat/tracking-pickup-scan`: implement Tracking, Carrier Pickup, and Scan Forms modules with UTC `DateTime` normalization, unknown enum fallback handling, and unit tests.
+
+**Summary:**
+- Verified Tracking, Carrier Pickup, and SCAN Form v3 endpoints and multipart response fixtures from `USPS/api-examples`.
+- Implemented `TrackingClient` (`/tracking/v3/tracking/{trackingNumber}`, `/notifications`, `/proof-of-delivery`) with UTC timestamp normalization and `TrackingStatusCategory.unknown` fallback.
+- Implemented `PickupClient` (`/pickup/v3/carrier-pickup/eligibility`, create, get, update, cancel).
+- Implemented `ScanFormsClient` (`/scan-forms/v3/scan-form`) and `multipart_parser.dart` to decode multipart JSON + binary/base64 PDF/TIFF `Uint8List` payloads.
+- Wired sub-clients onto `UspsClient`, added tests in `test/operational/tracking_pickup_scan_test.dart`, and passed all verification gates.
