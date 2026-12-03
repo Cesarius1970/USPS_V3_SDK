@@ -3,9 +3,13 @@ import 'dart:math' as math;
 import 'package:http/http.dart' as http;
 import 'package:meta/meta.dart';
 
+import 'addresses/addresses_client.dart';
 import 'core/oauth_token_provider.dart';
 import 'core/usps_client_config.dart';
 import 'core/usps_http_transport.dart';
+import 'locations/locations_client.dart';
+import 'prices/international_prices_client.dart';
+import 'prices/prices_client.dart';
 
 /// Main entry point for interacting with the USPS v3 REST APIs.
 ///
@@ -18,6 +22,19 @@ final class UspsClient {
 
   final OAuthTokenProvider _tokenProvider;
   final UspsHttpTransport _transport;
+
+  /// USPS Addresses v3 sub-client (`/addresses/v3`).
+  late final AddressesClient addresses = AddressesClient(_transport);
+
+  /// USPS Locations v3 sub-client (`/locations/v3`).
+  late final LocationsClient locations = LocationsClient(_transport);
+
+  /// USPS Domestic Prices v3 sub-client (`/prices/v3`).
+  late final PricesClient prices = PricesClient(_transport);
+
+  /// USPS International Prices v3 sub-client (`/international-prices/v3`).
+  late final InternationalPricesClient internationalPrices =
+      InternationalPricesClient(_transport);
 
   /// Creates a [UspsClient] with the given [config].
   ///

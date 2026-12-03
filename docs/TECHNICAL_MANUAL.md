@@ -17,7 +17,7 @@ flowchart LR
 
 ### Module Layout
 - `lib/usps_v3_sdk.dart`: Public entrypoint exporting all public types and clients.
-- `lib/src/usps_client.dart`: `UspsClient` entry point managing configuration, auth, and HTTP lifecycle.
+- `lib/src/usps_client.dart`: `UspsClient` entry point managing configuration, auth, HTTP lifecycle, and resource sub-clients (`addresses`, `locations`, `prices`, `internationalPrices`).
 - `lib/src/core/`:
   - `usps_environment.dart`: `UspsEnvironment` (`production`, `sandbox`, `custom`).
   - `usps_client_config.dart`: `UspsClientConfig` with redacted `toString()`.
@@ -25,6 +25,10 @@ flowchart LR
   - `usps_exception.dart` & `error_parser.dart`: `sealed class UspsException` hierarchy and USPS error envelope parser.
   - `oauth_token.dart` & `oauth_token_provider.dart`: `OAuthToken` and concurrency-safe `OAuthTokenProvider`.
   - `usps_http_transport.dart`: `UspsHttpTransport` (`sendJson`, `sendRaw`, 401 refresh-and-retry, idempotent retries).
+  - `json_helpers.dart`: Internal type-safe JSON conversion helpers.
+- `lib/src/addresses/`: `AddressesClient` (`/addresses/v3/address`, `/addresses/v3/city-state`, `/addresses/v3/zipcode`) and immutable models (`PostalAddress`, `DpvConfirmation`, etc.).
+- `lib/src/locations/`: `LocationsClient` (`/locations/v3/post-office-locations`, `/locations/v3/dropoff-locations`, `/locations/v3/parcel-locker-locations`) and facility models.
+- `lib/src/prices/`: `PricesClient` (`/prices/v3/...`), `InternationalPricesClient` (`/international-prices/v3/...`), enhanced enums (`MailClass`, `ProcessingCategory`, `PriceType`, `DestinationEntryFacilityType`, `AccountType`), and rate models.
 
 ## 3. Authentication Flow
 

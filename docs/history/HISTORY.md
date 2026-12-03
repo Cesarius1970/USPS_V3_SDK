@@ -38,3 +38,15 @@ Execute Phase 1 on branch `feat/core-client-auth`: implement environment config,
 - Implemented `sealed class UspsException` (`UspsApiException`, `UspsRateLimitException`, `UspsAuthException`, `UspsTransportException`, `UspsValidationException`) and `parseUspsErrorResponse`.
 - Implemented `OAuthToken`, concurrency-safe `OAuthTokenProvider` (in-flight refresh deduplication), `UspsHttpTransport` (401 refresh-once + idempotent retry), and `UspsClient` (`close()` lifecycle).
 - Added unit tests in `test/core/` using `MockClient` and passed all verification gates.
+
+## 4. Phase 2: Read-Only & Lookup APIs
+
+**Request:**
+Execute Phase 2 on branch `feat/lookup-apis`: implement Addresses, Locations, and Domestic & International Prices modules with strongly-typed models, validation, and unit tests.
+
+**Summary:**
+- Verified endpoints and schemas against official `USPS/api-examples` Postman collection and sample JSON payloads.
+- Implemented `AddressesClient` (`/addresses/v3/address`, `/addresses/v3/city-state`, `/addresses/v3/zipcode`) with `DpvConfirmation` and client-side validation.
+- Implemented `LocationsClient` (`/locations/v3/post-office-locations`, `/locations/v3/dropoff-locations`, `/locations/v3/parcel-locker-locations`).
+- Implemented `PricesClient` (`/prices/v3/*`) and `InternationalPricesClient` (`/international-prices/v3/*`) covering base rates, base rates list, total rates, extra service rates, and letter rates with enhanced enums and unknown-value fallbacks.
+- Wired sub-clients onto `UspsClient`, added mocked unit tests in `test/addresses/`, `test/locations/`, and `test/prices/`, and passed all verification gates.

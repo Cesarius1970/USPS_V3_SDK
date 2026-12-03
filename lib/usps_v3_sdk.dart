@@ -1,6 +1,18 @@
 /// Pure Dart client SDK for the USPS v3 REST APIs.
 library;
 
+export 'src/addresses/address_models.dart'
+    show
+        AddressAdditionalInfo,
+        AddressNotice,
+        AddressValidationRequest,
+        AddressValidationResponse,
+        CityStateResponse,
+        DpvConfirmation,
+        PostalAddress,
+        ZipCodeLookupRequest,
+        ZipCodeLookupResponse;
+export 'src/addresses/addresses_client.dart' show AddressesClient;
 export 'src/core/oauth_token.dart' show OAuthToken;
 export 'src/core/retry_policy.dart' show RetryPolicy;
 export 'src/core/usps_client_config.dart' show UspsClientConfig;
@@ -14,4 +26,45 @@ export 'src/core/usps_exception.dart'
         UspsRateLimitException,
         UspsTransportException,
         UspsValidationException;
+export 'src/locations/locations_client.dart' show LocationsClient;
+export 'src/locations/locations_models.dart'
+    show
+        AcceptedPackageType,
+        DropoffLocation,
+        DropoffLocationsRequest,
+        FacilityPassportInfo,
+        FacilityPhoneNumbers,
+        FacilitySpecialHours,
+        GeoCoordinates,
+        ParcelLockerLocation,
+        ParcelLockerLocationsRequest,
+        PostOfficeLocation,
+        PostOfficeLocationsRequest;
+export 'src/prices/international_prices_client.dart'
+    show InternationalPricesClient;
+export 'src/prices/prices_client.dart' show PricesClient;
+export 'src/prices/prices_enums.dart'
+    show
+        AccountType,
+        DestinationEntryFacilityType,
+        MailClass,
+        PriceType,
+        ProcessingCategory;
+export 'src/prices/prices_models.dart'
+    show
+        DomesticBaseRatesListRequest,
+        DomesticBaseRatesRequest,
+        DomesticExtraServiceRatesRequest,
+        DomesticLetterRatesRequest,
+        DomesticTotalRatesRequest,
+        InternationalBaseRatesListRequest,
+        InternationalBaseRatesRequest,
+        InternationalExtraServiceRatesRequest,
+        InternationalLetterRatesRequest,
+        InternationalTotalRatesRequest,
+        NonMachinableIndicators,
+        RateDetail,
+        RateFee,
+        RateOption,
+        RatesSearchResponse;
 export 'src/usps_client.dart' show UspsClient;
