@@ -74,3 +74,50 @@ Every phase must pass:
 - `dart analyze --fatal-infos`
 - `dart test`
 - `dart doc`
+
+## 7. USPS v3 API Coverage Audit & Extension Plan
+
+### 7.1 Coverage Summary (Verified Against `USPS/api-examples`)
+- **Overall Status:** Partial coverage (~42% of official USPS v3 Postman catalog: **31 of 74** distinct endpoint operations implemented across core shipping, lookup, tracking, pickup, scan forms, payments, and labels).
+- **100% Covered Domains:**
+  - **Addresses (`/addresses/v3`)**: 3/3 (`address`, `city-state`, `zipcode`)
+  - **Locations (`/locations/v3`)**: 3/3 (`post-office-locations`, `dropoff-locations`, `parcel-locker-locations`)
+  - **Domestic Prices (`/prices/v3`)**: 5/5 (`base-rates/search`, `base-rates-list/search`, `total-rates/search`, `extra-service-rates/search`, `letter-rates/search`)
+  - **International Prices (`/international-prices/v3`)**: 5/5 (`base-rates/search`, `base-rates-list/search`, `total-rates/search`, `extra-service-rates/search`, `letter-rates/search`)
+  - **Tracking (`/tracking/v3`)**: 3/3 (`tracking/{trackingNumber}`, `notifications`, `proof-of-delivery`)
+  - **Carrier Pickup (`/pickup/v3`)**: 5/5 (`eligibility`, create, get, update, delete)
+  - **SCAN Forms (`/scan-forms/v3`)**: 1/1 (`scan-form` supporting `trackingNumbers`, `MID`, and `manifestMID`)
+  - **Payments (`/payments/v3`)**: 2/2 (`payment-authorization`, `payment-account/{accountNumber}`)
+
+### 7.2 Missing Endpoints in Partially Covered Domains
+1. **OAuth 2.0 (`/oauth2/v3`, `/oauth2-oidc/v3`):**
+   - `POST /oauth2/v3/token` (`authorization_code` and `refresh_token` grant types)
+   - `POST /oauth2/v3/revoke`
+   - `GET` / `POST /oauth2-oidc/v3/userinfo`
+2. **Domestic Labels (`/labels/v3`):**
+   - `POST /labels/v3/indicia`, `POST /labels/v3/indicia/imb`, `DELETE /labels/v3/indicia/imb/{imb}`
+   - `POST /labels/v3/branding`, `GET /labels/v3/branding`, `GET /labels/v3/branding/{imageUUID}`, `PATCH /labels/v3/branding/{imageUUID}`, `DELETE /labels/v3/branding/{imageUUID}`
+3. **International Labels (`/international-labels/v3`):**
+   - `POST /international-labels/v3/indicia`
+
+### 7.3 Unsupported USPS v3 API Groups
+1. **Service Standards & Directory:** `/service-standards/v3/{estimates,standards}`, `/international-service-standard/v3/international-service-standard`, `/service-standards-directory/v3/{zip5Codes,reporter}`, `/service-standards-files/v3/files` (+ signed URL).
+2. **Shipping Options:** `POST /shipments/v3/options/search`.
+3. **Containers & PMOD:** `/containers/v3/containers` (create, add/remove packages, manifest) and `/pmod/v3/pmod/{create,manifest}`.
+4. **FAST Appointments:** `/fast-appointments/v3/{appointment-availability,fast-appointments/appointment}`.
+5. **Adjustments & Disputes:** `GET /adjustments/v3/adjustments/{CRID}/{trackingNumber}/{eventType}`, `POST /disputes/v3/dispute`.
+6. **Informed Delivery Campaigns:** Mail campaigns (9 endpoints) and Package campaigns (6 endpoints) under `/informed-delivery-campaigns` and `/informed-delivery-package-campaigns`.
+7. **Ship Enrollment:** `POST /ship-enrollment/v3/enrollment`.
+
+### 7.4 Improvements for Currently Covered APIs
+- **Ergonomics:** Add an optional `X-Payment-Authorization-Token` provider callback on `UspsClientConfig` or `LabelsClient` so callers do not manually thread tokens across batches.
+- **Types:** Strongly type `PostOfficeLocation.services` (operating hours per day of week) and `CustomsForm.restrictionType` / `contentType` as enhanced enums with `unknown` fallbacks.
+- **Pagination:** Add a generic `PaginatedResponse<T>` / `Stream<T>` helper ahead of implementing `/labels/v3/branding` and Informed Delivery list endpoints.
+- **Validation:** Enforce ISO 3166-1 alpha-2 format (`^[A-Z]{2}$`) on international country codes and `YYYY-MM-DD` date format checks on `mailingDate` / `pickupDate`.
+
+### 7.5 Step-by-Step Extension Plan
+1. **Phase 6 (Shipping & Delivery Estimates):** Implement `ServiceStandardsClient` (`/service-standards/v3/*`, `/international-service-standard/v3/*`) and `ShippingOptionsClient` (`/shipments/v3/options/search`).
+2. **Phase 7 (Label Indicia, Branding & Pagination):** Add `PaginatedResponse<T>` helper, `/labels/v3/indicia*`, `/labels/v3/branding*`, and `/international-labels/v3/indicia`.
+3. **Phase 8 (Containers & PMOD):** Implement `ContainersClient` (`/containers/v3/*`) and `PmodClient` (`/pmod/v3/*`) reusing `LabelResponse.fromHttpResponse`.
+4. **Phase 9 (Adjustments, Disputes, Appointments & OAuth Extensions):** Implement `AdjustmentsClient`, `DisputesClient`, `AppointmentsClient`, token revocation, and OIDC userinfo.
+5. **Phase 10 (Informed Delivery & Enrollment):** Implement `InformedDeliveryClient` and `ShipEnrollmentClient`.

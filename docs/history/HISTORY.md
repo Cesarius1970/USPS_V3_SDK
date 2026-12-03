@@ -73,3 +73,14 @@ Execute Phase 4 on branch `feat/labels-payments`: implement Payments/Account Tok
 - Implemented `PaymentsClient` (`/payments/v3/payment-authorization`, `/payments/v3/payment-account/{accountNumber}`) with secret redaction in `PaymentAuthorizationToken.toString()`.
 - Implemented `DomesticLabelsClient` (`createLabel`, `editLabel` via JSON Patch, `reprintLabel`, `cancelLabel`) and `InternationalLabelsClient` (`createLabel`, `reprintLabel`, `cancelLabel`) sharing `LabelResponse.fromHttpResponse` for multipart/base64/JSON `Uint8List` label & receipt extraction.
 - Wired `payments`, `labels`, and `internationalLabels` onto `UspsClient`, added tests in `test/labels/labels_and_payments_test.dart`, and passed all verification gates.
+
+## 7. Phase 5: Hardening, Examples & 100% Coverage Audit
+
+**Request:**
+Execute Phase 5 on branch `docs/audit`: add runnable `example/example.dart`, verify `dart pub publish --dry-run` excludes `docs/history/`, and perform a plan-only 100% USPS v3 API coverage audit.
+
+**Summary:**
+- Replaced template example with runnable `example/example.dart` (gracefully handles missing env vars and runs Sandbox address validation + tracking when credentials are set).
+- Updated `.pubignore` to exclude `doc/api/` alongside `docs/history/`, reducing dry-run archive size to 48 KB with `docs/history/` excluded.
+- Audited implemented SDK against the official `USPS/api-examples` Postman catalog (31/74 operations covered; 100% coverage on Addresses, Locations, Domestic/International Prices, Tracking, Carrier Pickup, SCAN Forms, and Payments).
+- Recorded missing endpoints, ergonomics/type improvements, and a 5-phase extension plan in `docs/TECHNICAL_MANUAL.md`.
