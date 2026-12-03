@@ -15,6 +15,8 @@ import 'pickup/pickup_client.dart';
 import 'prices/international_prices_client.dart';
 import 'prices/prices_client.dart';
 import 'scan_forms/scan_forms_client.dart';
+import 'service_standards/service_standards_client.dart';
+import 'shipping_options/shipping_options_client.dart';
 import 'tracking/tracking_client.dart';
 
 /// Main entry point for interacting with the USPS v3 REST APIs.
@@ -60,6 +62,16 @@ final class UspsClient {
   /// USPS International Labels v3 sub-client (`/international-labels/v3`).
   late final InternationalLabelsClient internationalLabels =
       InternationalLabelsClient(_transport);
+
+  /// USPS Domestic & International Service Standards v3 sub-client.
+  late final ServiceStandardsClient serviceStandards = ServiceStandardsClient(
+    _transport,
+  );
+
+  /// USPS Shipping Options v3 sub-client (`/shipments/v3`).
+  late final ShippingOptionsClient shippingOptions = ShippingOptionsClient(
+    _transport,
+  );
 
   /// Creates a [UspsClient] with the given [config].
   ///
