@@ -3,9 +3,9 @@ description: >-
   Strongly-typed, pure Dart client SDK for USPS v3 REST APIs (OAuth2,
   addresses, locations, prices, tracking, pickup, scan forms, and labels).
 version: 0.1.0
-repository: https://github.com/cesarvergarab/usps_v3_sdk
-homepage: https://github.com/cesarvergarab/usps_v3_sdk
-issue_tracker: https://github.com/cesarvergarab/usps_v3_sdk/issues
+repository: https://github.com/Cesarius1970/USPS_V3_SDK
+homepage: https://github.com/Cesarius1970/USPS_V3_SDK
+issue_tracker: https://github.com/Cesarius1970/USPS_V3_SDK/issues
 topics:
   - usps
   - shipping

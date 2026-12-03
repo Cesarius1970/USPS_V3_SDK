@@ -94,3 +94,12 @@ Execute Phase 6 only on branch `feat/service-standards-shipping-options`: implem
 - Verified endpoints and schemas against `USPS/api-examples` (`GET /service-standards/v3/estimates`, `GET /service-standards/v3/standards`, `GET /international-service-standard/v3/international-service-standard`, `POST /shipments/v3/options/search`).
 - Implemented `ServiceStandardsClient` and `ShippingOptionsClient` with immutable models and client-side validation.
 - Wired `serviceStandards` and `shippingOptions` onto `UspsClient`, added tests in `test/shipping/service_standards_and_options_test.dart`, and passed all verification gates.
+
+## 9. Repository Assignment
+
+**Request:**
+Assign the project to `https://github.com/Cesarius1970/USPS_V3_SDK.git`.
+
+**Summary:**
+- Updated `pubspec.yaml` (`repository`, `homepage`, `issue_tracker`) to `https://github.com/Cesarius1970/USPS_V3_SDK`.
+- Configured Git `origin` remote to `https://github.com/Cesarius1970/USPS_V3_SDK.git`.
