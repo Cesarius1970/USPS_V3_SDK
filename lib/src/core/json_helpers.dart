@@ -46,3 +46,13 @@ Map<String, dynamic> stripNulls(Map<String, dynamic> map) {
   }
   return result;
 }
+
+/// Parses an ISO-8601 timestamp string into a UTC [DateTime], or `null` if
+/// absent or invalid.
+DateTime? parseUtcDateTime(Object? value) {
+  if (value is! String) return null;
+  final trimmed = value.trim();
+  if (trimmed.isEmpty) return null;
+  final parsed = DateTime.tryParse(trimmed);
+  return parsed?.toUtc();
+}

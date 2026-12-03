@@ -8,8 +8,11 @@ import 'core/oauth_token_provider.dart';
 import 'core/usps_client_config.dart';
 import 'core/usps_http_transport.dart';
 import 'locations/locations_client.dart';
+import 'pickup/pickup_client.dart';
 import 'prices/international_prices_client.dart';
 import 'prices/prices_client.dart';
+import 'scan_forms/scan_forms_client.dart';
+import 'tracking/tracking_client.dart';
 
 /// Main entry point for interacting with the USPS v3 REST APIs.
 ///
@@ -35,6 +38,15 @@ final class UspsClient {
   /// USPS International Prices v3 sub-client (`/international-prices/v3`).
   late final InternationalPricesClient internationalPrices =
       InternationalPricesClient(_transport);
+
+  /// USPS Tracking v3 sub-client (`/tracking/v3`).
+  late final TrackingClient tracking = TrackingClient(_transport);
+
+  /// USPS Carrier Pickup v3 sub-client (`/pickup/v3`).
+  late final PickupClient pickup = PickupClient(_transport);
+
+  /// USPS SCAN Form v3 sub-client (`/scan-forms/v3`).
+  late final ScanFormsClient scanForms = ScanFormsClient(_transport);
 
   /// Creates a [UspsClient] with the given [config].
   ///
